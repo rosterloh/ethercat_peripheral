@@ -1,0 +1,30 @@
+name: Rust
+
+on: [push, pull_request]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build_firmware:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v5
+    - name: Build Default
+      run: cargo build --release --bin firmware_stm32 --features ethercat
+    # - name: Run tests
+    #   run: cargo test --verbose 
+
+  build_examples:
+      runs-on: ubuntu-latest
+      steps:
+      - uses: actions/checkout@v5
+      - name: Build MotorControl example for Default
+        run: cargo build --release --features ethercat --bin test_MotorControl
+
+  build_bench:
+      runs-on: ubuntu-latest
+      steps:
+      - uses: actions/checkout@v5
+      - name: Build write zeros bench for Default
+        run: cargo build --release --features ethercat --bin bench_WriteZeros
